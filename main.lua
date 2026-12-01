@@ -1174,19 +1174,17 @@ local function UpdateEmoteInFontString(fontstring, widthOverride, heightOverride
                     displayHeight,
                     displayWidth
                 )
-            elseif widthOverride ~= nil and heightOverride ~= nil then
+            else
+                -- Newer TwitchEmotes animates Ellesmere and Chattynator
+                -- lines with no size, which is the 32px texture size. Our
+                -- custom chat animator draws the same lines at 28px, so the
+                -- line height would flip every frame. Use 28px for both.
                 frameString = TwitchEmotes_BuildEmoteFrameStringWithDimensions(
                     imagepath,
                     animdata,
                     framenum,
-                    heightOverride,
-                    widthOverride
-                )
-            else
-                frameString = TwitchEmotes_BuildEmoteFrameString(
-                    imagepath,
-                    animdata,
-                    framenum
+                    heightOverride or 28,
+                    widthOverride or 28
                 )
             end
 
