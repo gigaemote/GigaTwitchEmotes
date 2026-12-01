@@ -1668,14 +1668,108 @@ do
         end
     end
 
+    -- Newer TwitchEmotes versions only animate lines that contain one of
+    -- their own animated emotes (paths under TwitchEmotes\Emotes). Lines
+    -- with only Giga emotes keep frame 0, which is the wrong size for wide
+    -- emotes. Lines that upstream does animate still reach our
+    -- TwitchEmotesAnimator_UpdateEmoteInFontString override, so skip them.
+    local UPSTREAM_EMOTE_PREFIX = "Interface\\AddOns\\TwitchEmotes\\Emotes"
+    local hookedRefreshFrames = setmetatable({}, { __mode = "k" })
+
+    local function LineSkippedByUpstream(line)
+        if type(line) ~= "table" or not line.GetText then
+            return false
+        end
+
+        local txt = line:GetText()
+        if type(txt) ~= "string"
+            or (canaccessvalue and not canaccessvalue(txt))
+            or (issecretvalue and issecretvalue(txt))
+        then
+            return false
+        end
+
+        local metadata = TwitchEmotes_animation_metadata
+        local found = false
+        for path in txt:gmatch("|T(Interface\\AddOns\\TwitchEmotes[^:|]-%.tga)") do
+            if metadata[path] then
+                if path:sub(1, #UPSTREAM_EMOTE_PREFIX) == UPSTREAM_EMOTE_PREFIX then
+                    return false
+                end
+
+                found = true
+            end
+
+        end
+
+        return found
+    end
+
+    local function AnimateSkippedLines(frame)
+        if (frame.IsForbidden and frame:IsForbidden())
+            or not frame:IsShown()
+            or type(frame.visibleLines) ~= "table"
+        then
+            return
+        end
+
+        local info = TwitchEmotes_HoverMessageInfo
+        for _, line in ipairs(frame.visibleLines) do
+            if (info == nil or line.messageInfo ~= info)
+                and LineSkippedByUpstream(line)
+            then
+                TwitchEmotesAnimator_UpdateEmoteInFontString(line, 28, 28)
+            end
+
+        end
+    end
+
+    -- Scrolling redraws lines at frame 0. Fix them right away so wide
+    -- emotes do not flash at the wrong size.
+    local function HookRefreshDisplay(frame)
+        if hookedRefreshFrames[frame] or type(frame.RefreshDisplay) ~= "function" then
+            return
+        end
+
+        hookedRefreshFrames[frame] = true
+        hooksecurefunc(frame, "RefreshDisplay", function(self)
+            if Emoticons_Settings and Emoticons_Settings["ENABLE_ANIMATEDEMOTES"] then
+                SafeCall(AnimateSkippedLines, self)
+            end
+        end)
+    end
+
+    local function AnimateSkippedChatFrames()
+        -- Older upstream versions animate every line themselves.
+        if not TwitchEmotesAnimator_UpdateChatFrame
+            or type(TwitchEmotes_animation_metadata) ~= "table"
+            or not (Emoticons_Settings and Emoticons_Settings["ENABLE_ANIMATEDEMOTES"])
+        then
+            return
+        end
+
+        for _, frameName in ipairs(CHAT_FRAMES) do
+            local frame = _G[frameName]
+            if frame then
+                SafeCall(HookRefreshDisplay, frame)
+                SafeCall(AnimateSkippedLines, frame)
+            end
+
+        end
+    end
+
     local tracker = CreateFrame("Frame")
     tracker:SetScript("OnUpdate", function(_, elapsed)
         animationElapsed = animationElapsed + elapsed
         tooltipElapsed = tooltipElapsed + elapsed
 
-        -- Animate only the hovered message that upstream skips.
         if animationElapsed >= UPDATE_INTERVAL then
             animationElapsed = 0
+            if CHAT_FRAMES then
+                SafeCall(AnimateSkippedChatFrames)
+            end
+
+            -- Animate only the hovered message that upstream skips.
             local info = TwitchEmotes_HoverMessageInfo
             if info and CHAT_FRAMES then
                 local updatedLines = {}
