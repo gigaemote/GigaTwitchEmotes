@@ -762,4 +762,10 @@ judhead_emotes = {
     ["gangshit"] = basePath .. "gangshit.tga:53:28",
     ["thatsCrazy"] = basePath .. "thatsCrazy.tga:84:28",
     ["EEK"] = basePath .. "EEK.tga:30:28",
+    ["Reck"] = basePath .. "Reck.tga:34:28",
+    ["AggrendReallyNice"] = basePath .. "AggrendReallyNice.tga:28:28",
+    ["Oomge"] = basePath .. "Oomge.tga:28:28",
+    ["Zirene"] = basePath .. "Zirene.tga:28:28",
+    ["RAHH"] = basePath .. "RAHH.tga:28:28",
+    ["doncer"] = basePath .. "doncer.tga:50:28",
 }

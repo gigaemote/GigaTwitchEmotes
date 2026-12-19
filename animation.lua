@@ -417,3 +417,7 @@ TwitchEmotes_animation_metadata[basePath .. "WhyHeSayFuckMeFor.tga"] = {["nFrame
 TwitchEmotes_animation_metadata[basePath .. "computah.tga"] = {["nFrames"] = 16, ["frameWidth"] = 96, ["frameHeight"] = 32, ["imageWidth"] = 128, ["imageHeight"] = 512, ["framerate"] = 18}
 TwitchEmotes_animation_metadata[basePath .. "gangshit.tga"] = {["nFrames"] = 63, ["frameWidth"] = 60, ["frameHeight"] = 32, ["imageWidth"] = 64, ["imageHeight"] = 2048, ["framerate"] = 30}
 TwitchEmotes_animation_metadata[basePath .. "thatsCrazy.tga"] = {["nFrames"] = 73, ["frameWidth"] = 96, ["frameHeight"] = 32, ["imageWidth"] = 128, ["imageHeight"] = 4096, ["framerate"] = 12}
+TwitchEmotes_animation_metadata[basePath .. "Reck.tga"] = {["nFrames"] = 37, ["frameWidth"] = 39, ["frameHeight"] = 32, ["imageWidth"] = 64, ["imageHeight"] = 2048, ["framerate"] = 18}
+TwitchEmotes_animation_metadata[basePath .. "Zirene.tga"] = {["nFrames"] = 10, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"] = 32, ["imageHeight"] = 512, ["framerate"] = 14}
+TwitchEmotes_animation_metadata[basePath .. "RAHH.tga"] = {["nFrames"] = 89, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"] = 32, ["imageHeight"] = 4096, ["framerate"] = 12}
+TwitchEmotes_animation_metadata[basePath .. "doncer.tga"] = {["nFrames"] = 125, ["frameWidth"] = 57, ["frameHeight"] = 32, ["imageWidth"] = 64, ["imageHeight"] = 4096, ["framerate"] = 22}
